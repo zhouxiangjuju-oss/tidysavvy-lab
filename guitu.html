@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>柜体绘图 GuiTu2023 · AutoCAD 插件 | AI 工具实验室</title>
+<meta name="description" content="GuiTu2023 是 AutoCAD 板式家具二维制图插件：建柜、层板分格拾取空间、门板上下预留、内抽挡板、顶视侧视投影、一键标注只标净空。支持 AutoCAD 2013–2024，免费下载。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='10' width='72' height='80' rx='6' fill='%23241a12'/%3E%3Cpath d='M50 10v80M14 44h72' stroke='%23e8a04c' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei",system-ui,-apple-system,sans-serif;background:#14100c;color:#f2ead9}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:4px 0 24px;flex-wrap:wrap;gap:10px}
+.logo{font-size:20px;font-weight:700;letter-spacing:.04em;color:#e8f2f5}.logo span{color:#57c8dc}
+nav{font-size:14px}nav a{color:#d8c9ae;text-decoration:none;margin-left:18px}nav a:hover{color:#e8a04c}
+.hero{background:linear-gradient(160deg,#2b1f13,#1c140d);border:1px solid #3d2c1a;border-radius:18px;padding:34px 30px 28px}
+h1{margin:0 0 10px;font-size:36px}.sub{margin:0;color:#dccdb2;font-size:16px;line-height:1.7;max-width:720px}
+.ribbon{margin-top:24px;background:#f5f5f5;border-radius:10px;padding:10px;overflow-x:auto}
+.ribbon img{display:block;max-width:100%;height:auto;margin:0 auto}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0 6px}
+.btn{display:inline-block;padding:13px 30px;border-radius:12px;background:#e8a04c;color:#2b1a05;font-weight:700;text-decoration:none;font-size:16px}
+.btn:hover{background:#f2b36b}.btn.ghost{background:transparent;color:#ecd9b8;border:1px solid #57422a}
+.meta{color:#a89374;font-size:13px;margin-top:12px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:28px}
+.card{background:#1e1710;border:1px solid #37291a;border-radius:14px;padding:18px}
+.card h3{margin:0 0 8px;font-size:16px;color:#f0c07a}
+.card p{margin:0;color:#c9b896;font-size:14px;line-height:1.7}
+h2{margin:44px 0 14px;font-size:24px}
+ol.steps{color:#e2d3b4;line-height:2;padding-left:22px;margin:0}
+table{width:100%;border-collapse:collapse;background:#1e1710;border:1px solid #37291a;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 16px;font-size:14px;border-bottom:1px solid #2e2114}
+th{color:#f0c07a;background:#261b10}td{color:#d8c9ae}td:first-child{font-family:Consolas,monospace;color:#fff;white-space:nowrap;width:130px}
+tr:last-child td{border-bottom:none}
+.note{color:#a89374;font-size:14px;line-height:1.75}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #37291a;color:#8a7758;font-size:13px;line-height:1.9}
+footer a{color:#d8b57e}
+@media(max-width:640px){h1{font-size:27px}.hero{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">AI 工具<span>实验室</span></div>
+<nav><a href="index.html">清池</a><a href="guitu.html">GuiTu2023</a><a href="https://github.com/zhouxiangjuju-oss/GuiTu2023/issues">反馈</a></nav>
+</header>
+
+<section class="hero">
+<h1>柜体绘图 GuiTu2023</h1>
+<p class="sub">AutoCAD 板式家具二维制图插件，命令前缀 GTH，单位毫米。建柜、分格、门板、内抽、投影、标注一气呵成：点一下空间就贴合净空加板，一键标注只标每格净空、不标板厚，画出来就是能下料的图。</p>
+<div class="ribbon"><img src="assets/guitu-ribbon.png" alt="GuiTu2023 功能区面板"></div>
+<div class="row">
+<a class="btn" href="https://github.com/zhouxiangjuju-oss/GuiTu2023/releases/latest">下载 GuiTu2023.dll</a>
+<a class="btn ghost" href="https://github.com/zhouxiangjuju-oss/GuiTu2023">源码与使用说明</a>
+</div>
+<p class="meta">AutoCAD 2013–2024 · Windows x64 · 拖进绘图区即加载 · 免费使用</p>
+</section>
+
+<div class="grid">
+<div class="card"><h3>建柜</h3><p>输入宽高快速建柜，也可逐项建柜、一键生成四视。两侧侧板直接落地，穿过踢脚高度，踢脚板在两侧板之间，不与侧板重叠。</p></div>
+<div class="card"><h3>层板分格 · 拾取空间</h3><p>均分层板、均分竖板、单块层板、单块立板，统一两种定净空方式：点空间内一点自动拾取，或框选净空两角，自己选，插件记住上次选择。单块层板距边可填数字精确定位，回车则按点击位置放；单块立板可填距左边的距离。</p></div>
+<div class="card"><h3>门板抽面</h3><p>均分柜门时可填上预留、下预留高度（默认各 2 mm，面板里可设默认值），门缝留多少自己说了算。还有均分外抽和整柜门图。</p></div>
+<div class="card"><h3>内抽挡板</h3><p>点一下格子内部空间就拾取净空生成内抽挡板，不用再框选两角对齐。</p></div>
+<div class="card"><h3>顶视 / 侧视投影</h3><p>由正视图生成顶视、侧视投影，还可指定横剖、竖剖位置出剖面，视图之间尺寸对得上。</p></div>
+<div class="card"><h3>一键标注 · 选哪标哪</h3><p>框选结构对象后点一个方向：点上方/下方只标横向净空加总宽，点左侧/右侧只标纵向净空加总高。只标每格净空尺寸，不标 18 板厚、不按板中心分段，图纸干净。</p></div>
+<div class="card"><h3>绘图规范统一</h3><p>所有板件白色线条，标注和常用文字红色，构造线灰色（水平 GTHX、垂直 GTHY）。图层自动建好，旧图下次用插件画东西时图层颜色会自动跟过来。</p></div>
+<div class="card"><h3>面板 + 命令两用</h3><p>输入 GTH 打开面板，参数都在面板里填；熟手直接敲命令更快。命令都以 GTH 开头，不和原生命令冲突。</p></div>
+</div>
+
+<h2>命令速查</h2>
+<table>
+<tr><th>命令</th><th>作用</th></tr>
+<tr><td>GTH</td><td>打开插件面板（参数与全部功能入口）</td></tr>
+<tr><td>GTHP</td><td>均分层板（拾取空间 / 框选净空）</td></tr>
+<tr><td>GTHV</td><td>均分竖板；单块立板定距也在此命令内选方式</td></tr>
+<tr><td>GTHH / GTHU</td><td>单块层板，距边可填、回车按点击位置</td></tr>
+<tr><td>GTHM</td><td>均分柜门，填门数与上下预留高度</td></tr>
+<tr><td>GTHN</td><td>内抽挡板，点空间拾取净空</td></tr>
+<tr><td>GTHDIM</td><td>一键标注：框选结构后点方向，只标该方向净空与总尺寸</td></tr>
+<tr><td>GTHX / GTHY</td><td>水平 / 垂直构造线</td></tr>
+</table>
+
+<h2>怎么用</h2>
+<ol class="steps">
+<li>到下载页拿最新版 <b>GuiTu2023.dll</b>（不用编译）</li>
+<li>打开 AutoCAD，新建毫米制图纸，把 DLL 直接拖进绘图区加载（或输入 NETLOAD 选择 DLL）</li>
+<li>输入 <b>GTH</b> 打开面板，或直接敲上面的命令开始画</li>
+<li>重启 AutoCAD 后命令若不可用，把 DLL 再拖进去加载一次即可</li>
+</ol>
+<p class="note">兼容 AutoCAD 2013–2024（Windows x64，.NET Framework）；2010–2012 暂无对应版本。详细用法见仓库里的《使用说明.html》。免费使用，请勿二次分发；发现问题或想要新功能，到 <a href="https://github.com/zhouxiangjuju-oss/GuiTu2023/issues" style="color:#d8b57e">GitHub 提 Issue</a>。</p>
+
+<footer>
+GuiTu2023 为个人作品。另有动态桌面「清池」，见 <a href="index.html">实验室首页</a>。
+</footer>
+</div>
+</body>
+</html>
