@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GuiTu2023 · 全屋定制家具 CAD 快速绘图插件 | AI 工具实验室</title>
-<meta name="description" content="GuiTu2023 是全屋定制家具 CAD 快速绘图插件：衣柜、橱柜、鞋柜、书柜等板式柜体快速建柜，点空间加层板立板，门板预留、内抽、顶视侧视、一键标注只标净空。支持 AutoCAD 2013–2024，免费下载。">
+<meta name="description" content="GuiTu2023 是全屋定制家具 CAD 快速绘图插件：衣柜、橱柜、鞋柜、书柜等板式柜体快速建柜，点空间加层板立板，门板预留、内抽、顶视侧视、一键标注只标净空。v1.4 支持 Windows x64 AutoCAD 2023，免费下载，附在线使用指南。">
 <link rel="canonical" href="https://lab.tidysavvy.com/guitu.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI 工具实验室">
@@ -56,11 +56,13 @@ footer a{color:#d8b57e}
 <p style="margin:0 0 12px;font-size:20px;font-weight:700;color:#f0c07a">全屋定制家具 CAD 快速绘图插件</p>
 <p class="sub">为全屋定制绘图而做：衣柜、橱柜、鞋柜、书柜、酒柜等板式柜体，输入宽高快速建柜，点一下空间就贴合净空加层板、立板，门板预留、内抽挡板、顶视侧视投影、一键标注只标净空不标板厚。少画重复线、少算净空，图出来就能核尺寸。AutoCAD 插件，命令前缀 GTH，单位毫米。</p>
 <div class="ribbon"><img src="assets/guitu-ribbon.png" alt="GuiTu2023 功能区面板"></div>
+<div class="ribbon" style="margin-top:14px"><img src="assets/guitu-four-views.png" alt="GuiTu2023 v1.4 四视图预览：正视结构、门板、顶视、侧视"></div>
 <div class="row">
-<a class="btn" href="https://github.com/zhouxiangjuju-oss/GuiTu2023/releases/latest">下载 GuiTu2023.dll</a>
-<a class="btn ghost" href="https://github.com/zhouxiangjuju-oss/GuiTu2023">源码与使用说明</a>
+<a class="btn" href="https://github.com/zhouxiangjuju-oss/GuiTu2023/releases/latest">下载 v1.4 安装包</a>
+<a class="btn ghost" href="guitu-guide.html">在线使用指南</a>
+<a class="btn ghost" href="https://github.com/zhouxiangjuju-oss/GuiTu2023">源码</a>
 </div>
-<p class="meta">AutoCAD 2013–2024 · Windows x64 · 拖进绘图区即加载 · 免费使用</p>
+<p class="meta">v1.4 · Windows x64 AutoCAD 2023 已实机测试（其他版本未验证）· 安装包 0.7 MB · 免费使用<br>SHA-256：2a91311cefc287e4eab0e4da7f12540b1b0be7976221c3e3a1166d1b8cec765c · DLL 未签名，首次加载请按 CAD 安全策略确认来源</p>
 </section>
 
 <div class="grid">
@@ -69,8 +71,11 @@ footer a{color:#d8b57e}
 <div class="card"><h3>门板抽面</h3><p>均分柜门时可填上预留、下预留高度（默认各 2 mm，面板里可设默认值），门缝留多少自己说了算。还有均分外抽和整柜门图。</p></div>
 <div class="card"><h3>内抽挡板</h3><p>点一下格子内部空间就拾取净空生成内抽挡板，不用再框选两角对齐。</p></div>
 <div class="card"><h3>顶视 / 侧视投影</h3><p>由正视图生成顶视、侧视投影，还可指定横剖、竖剖位置出剖面，视图之间尺寸对得上。</p></div>
-<div class="card"><h3>一键标注 · 选哪标哪</h3><p>框选结构对象后点一个方向：点上方/下方只标横向净空加总宽，点左侧/右侧只标纵向净空加总高。只标每格净空尺寸，不标 18 板厚、不按板中心分段，图纸干净。</p></div>
+<div class="card"><h3>一键标注 · 选哪标哪</h3><p>框选结构对象后点一个方向：点上方/下方只标横向净空加总宽，点左侧/右侧只标纵向净空加总高。只标每格净空尺寸，不标 18 板厚、不按板中心分段。v1.4 起顶视/侧视整图框选也能标柜身深、含门总深，门板单独标实际门宽门高。</p></div>
 <div class="card"><h3>绘图规范统一</h3><p>所有板件白色线条，标注和常用文字红色，构造线灰色（水平 GTHX、垂直 GTHY）。图层自动建好，旧图下次用插件画东西时图层颜色会自动跟过来。</p></div>
+<div class="card"><h3>整柜门 GTHF（v1.4）</h3><p>独立指定收口侧、宽度和见光侧，顶封、踢脚分别选择是否由门板覆盖；盖住的一端从整柜外沿量预留，两端都盖时门高 = 柜高 − 上留 − 下留，留空处自动画闭合框。</p></div>
+<div class="card"><h3>顶视 / 侧视含门投影（v1.4）</h3><p>GTHT 顶视、GTHS 侧视、横剖竖剖和一键四视图 GTH4 都按含门总深投影，门厚默认 20 mm，柜身深自动减门厚，侧视踢脚与柜身同深闭合。</p></div>
+<div class="card"><h3>背板 · 衣杆 · 免拉手（v1.4）</h3><p>GTHB 独立画顶侧视背板截面，距后沿可填；GTHR 点格子加衣杆（三线表示，不分割净空）；GTHJ 柜体板免拉手，短层板加立板，拉侧视时投影同步。</p></div>
 <div class="card"><h3>适合谁用</h3><p>全屋定制门店设计师、工厂拆单绘图、木作深化：日常画衣柜、橱柜、鞋柜、书柜、电视柜等板式柜体正视图、顶视图、侧视图的人。面板填参数、命令敲 GTH 开头，两种习惯都顺手。</p></div>
 <div class="card"><h3>面板 + 命令两用</h3><p>输入 GTH 打开面板，参数都在面板里填；熟手直接敲命令更快。命令都以 GTH 开头，不和原生命令冲突。</p></div>
 </div>
@@ -85,17 +90,22 @@ footer a{color:#d8b57e}
 <tr><td>GTHM</td><td>均分柜门，填门数与上下预留高度</td></tr>
 <tr><td>GTHN</td><td>内抽挡板，点空间拾取净空</td></tr>
 <tr><td>GTHDIM</td><td>一键标注：框选结构后点方向，只标该方向净空与总尺寸</td></tr>
+<tr><td>GTHF</td><td>整柜门图：收口/见光/盖顶封踢脚独立选择</td></tr>
+<tr><td>GTH4</td><td>一键四视图（正视结构、门板、顶视、侧视）</td></tr>
+<tr><td>GTHT / GTHS</td><td>顶视 / 侧视含门投影；GTHTC 横剖、GTHSC 竖剖</td></tr>
+<tr><td>GTHB</td><td>独立背板（顶视/侧视截面）</td></tr>
+<tr><td>GTHR / GTHJ</td><td>衣杆 / 柜体板免拉手，点格子净空添加</td></tr>
 <tr><td>GTHX / GTHY</td><td>水平 / 垂直构造线</td></tr>
 </table>
 
 <h2>怎么用</h2>
 <ol class="steps">
-<li>到下载页拿最新版 <b>GuiTu2023.dll</b>（不用编译）</li>
-<li>打开 AutoCAD，新建毫米制图纸，把 DLL 直接拖进绘图区加载（或输入 NETLOAD 选择 DLL）</li>
+<li>下载 <b>v1.4 安装包 zip</b> 并全部解压（不用编译），先看包内或<a href="guitu-guide.html" style="color:#d8b57e">在线使用指南</a></li>
+<li>打开 AutoCAD 2023，新建毫米制图纸，输入 NETLOAD 选择 <b>GuiTu2023.bundle\Contents\GuiTu2023.dll</b> 加载</li>
 <li>输入 <b>GTH</b> 打开面板，或直接敲上面的命令开始画</li>
 <li>重启 AutoCAD 后命令若不可用，把 DLL 再拖进去加载一次即可</li>
 </ol>
-<p class="note">兼容 AutoCAD 2013–2024（Windows x64，.NET Framework）；2010–2012 暂无对应版本。详细用法见仓库里的《使用说明.html》。免费使用，请勿二次分发；发现问题或想要新功能，到 <a href="https://github.com/zhouxiangjuju-oss/GuiTu2023/issues" style="color:#d8b57e">GitHub 提 Issue</a>。</p>
+<p class="note">v1.4 按 Windows x64 AutoCAD 2023 编译并已实机测试；其他 AutoCAD 版本未验证。完整用法见<a href="guitu-guide.html" style="color:#d8b57e">在线使用指南</a>（含四视图样柜和命令搜索）。免费使用，请勿二次分发；发现问题或想要新功能，到 <a href="https://github.com/zhouxiangjuju-oss/GuiTu2023/issues" style="color:#d8b57e">GitHub 提 Issue</a>。</p>
 
 <footer>
 GuiTu2023 为个人作品。另有动态桌面「清池」，见 <a href="index.html">实验室首页</a>。
